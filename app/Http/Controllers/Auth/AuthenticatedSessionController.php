@@ -29,6 +29,26 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // Redirigir según el rol del usuario
+        $user = auth()->user();
+        
+        // Marcar como no primer login si es primer login
+        if ($user->first_login) {
+            $user->update(['first_login' => false]);
+        }
+        
+        if ($user->role && $user->role->name === 'admin') {
+            return redirect()->intended('/admin/dashboard');
+        }
+        
+        if ($user->role && $user->role->name === 'deportista') {
+            return redirect()->intended('/deportista/dashboard');
+        }
+        
+        if ($user->role && $user->role->name === 'entrenador') {
+            return redirect()->intended('/entrenador/dashboard');
+        }
+
         return redirect()->intended(RouteServiceProvider::HOME);
     }
 

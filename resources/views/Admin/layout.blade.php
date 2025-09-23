@@ -27,11 +27,23 @@
 <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
 <i class="fas fa-tachometer-alt me-2"></i>Dashboard
 </a>
-<a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+<a class="nav-link {{ request()->routeIs('admin.users.*') || request()->routeIs('admin.users.entrenadores.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
 <i class="fas fa-users me-2"></i>Gestión de Usuarios
 </a>
-<a class="nav-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}" href="{{ route('admin.roles.index') }}">
-<i class="fas fa-user-tag me-2"></i>Roles
+<a class="nav-link {{ request()->routeIs('admin.trainings.*') ? 'active' : '' }}" href="{{ route('admin.trainings.index') }}">
+<i class="fas fa-dumbbell me-2"></i>Entrenamientos
+</a>
+<a class="nav-link {{ request()->routeIs('admin.category-teams.*') ? 'active' : '' }}" href="{{ route('admin.category-teams.index') }}">
+<i class="fas fa-layer-group me-2"></i>Categorías y Equipos
+</a>
+<a class="nav-link {{ request()->routeIs('admin.tournaments.*') ? 'active' : '' }}" href="{{ route('admin.tournaments.index') }}">
+<i class="fas fa-trophy me-2"></i>Competiciones y Torneos
+</a>
+<a class="nav-link {{ request()->routeIs('admin.administrative.*') ? 'active' : '' }}" href="{{ route('admin.administrative.index') }}">
+<i class="fas fa-briefcase me-2"></i>Gestión Administrativa
+</a>
+<a class="nav-link {{ request()->routeIs('admin.financial.*') ? 'active' : '' }}" href="{{ route('admin.financial.index') }}">
+<i class="fas fa-dollar-sign me-2"></i>Gestión Financiera
 </a>
 </nav>
 </div>

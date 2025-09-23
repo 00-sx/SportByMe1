@@ -24,6 +24,17 @@ class User extends Authenticatable
         'password',
         'role_id',
         'status',
+        'first_login',
+        'document',
+        'birth_date',
+        'address',
+        'phone',
+        'profile_photo',
+        'position',
+        'jersey_number',
+        'player_status',
+        'team_id',
+        'category_id',
     ];
 
     /**
@@ -43,6 +54,9 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'birth_date' => 'date',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     /**
@@ -51,5 +65,53 @@ class User extends Authenticatable
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
-    }   
+    }
+
+    public function team()
+    {
+        return $this->belongsTo(Team::class);
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function evaluations()
+    {
+        return $this->hasMany(Evaluation::class);
+    }
+
+    public function trainingsAsTrainer()
+    {
+        return $this->hasMany(Training::class, 'trainer_id');
+    }
+
+    public function administrativeRecords()
+    {
+        return $this->hasMany(AdministrativeRecord::class);
+    }
+
+    public function financialMovements()
+    {
+        return $this->hasMany(FinancialMovement::class);
+    }
+
+    public function equiposAsignados()
+    {
+        return $this->belongsToMany(Team::class, 'entrenador_equipo', 'entrenador_id', 'equipo_id')
+                    ->using(\App\Models\EntrenadorEquipo::class)
+                    ->withTimestamps()
+                    ->withPivot('fecha_asignacion');
+    }
 }

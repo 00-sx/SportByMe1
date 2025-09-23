@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Role;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -20,7 +21,8 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        $roles = Role::whereIn('name', ['deportista', 'entrenador'])->pluck('name', 'id');
+        return view('auth.register', compact('roles'));
     }
 
     /**
@@ -34,18 +36,30 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'role_id' => ['required', 'exists:roles,id'],
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role_id' => 2, // Rol por defecto "usuario"
+            'role_id' => $request->role_id,
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
+
+        // Redirigir según el rol del usuario
+        $user->load('role');
+        $role = $user->role;
+        if ($role && $role->name === 'deportista') {
+            return redirect()->route('deportista.dashboard');
+        }
+        
+        if ($role && $role->name === 'entrenador') {
+            return redirect()->route('entrenador.dashboard');
+        }
 
         return redirect(RouteServiceProvider::HOME);
     }

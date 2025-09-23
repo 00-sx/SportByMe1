@@ -39,6 +39,19 @@
                    required>
         </div>
 
+        <!-- Rol -->
+        <div class="mb-3">
+            <label for="role_id" class="form-label">Tipo de usuario</label>
+            <select id="role_id" name="role_id" class="form-select" required>
+                <option value="">Selecciona tu rol</option>
+                @foreach($roles as $id => $name)
+                    <option value="{{ $id }}" {{ old('role_id') == $id ? 'selected' : '' }}>
+                        {{ ucfirst($name) }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
         <!-- Contraseña -->
         <div class="mb-3">
             <label for="password" class="form-label">Contraseña</label>

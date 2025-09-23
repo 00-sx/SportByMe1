@@ -1,117 +1,328 @@
-@extends('layouts.admin')
-
+@extends('admin.layout')
 @section('title', 'Dashboard')
 
 @section('content')
-<!-- Estadísticas -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <div class="bg-white rounded-lg shadow p-6">
-        <div class="flex items-center">
-            <div class="p-3 rounded-full bg-blue-500 bg-opacity-75">
-                <i class="fas fa-users text-white text-xl"></i>
+<!-- Módulos Principales -->
+<div class="row mb-4">
+    <!-- Gestión de Usuarios -->
+    <div class="col-md-3">
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+                <h6 class="mb-0"><i class="fas fa-users me-2"></i>Gestión de Usuarios</h6>
             </div>
-            <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Total Usuarios</p>
-                <p class="text-2xl font-semibold text-gray-900">{{ $usersCount }}</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="bg-white rounded-lg shadow p-6">
-        <div class="flex items-center">
-            <div class="p-3 rounded-full bg-green-500 bg-opacity-75">
-                <i class="fas fa-user-check text-white text-xl"></i>
-            </div>
-            <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Usuarios Activos</p>
-                <p class="text-2xl font-semibold text-gray-900">{{ $activeUsersCount }}</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="bg-white rounded-lg shadow p-6">
-        <div class="flex items-center">
-            <div class="p-3 rounded-full bg-purple-500 bg-opacity-75">
-                <i class="fas fa-user-tag text-white text-xl"></i>
-            </div>
-            <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Roles</p>
-                <p class="text-2xl font-semibold text-gray-900">{{ $rolesCount }}</p>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-primary">{{ $usersCount }}</h4>
+                        <small>Total</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success">{{ $activeUsersCount }}</h4>
+                        <small>Activos</small>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ route('admin.users.index') }}" class="btn btn-outline-primary btn-sm me-2">Ver Todos</a>
+                    <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-sm">Crear</a>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow p-6">
-        <div class="flex items-center">
-            <div class="p-3 rounded-full bg-red-500 bg-opacity-75">
-                <i class="fas fa-user-shield text-white text-xl"></i>
+    <!-- Equipos y Categorías -->
+    <div class="col-md-3">
+        <div class="card border-info">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0"><i class="fas fa-layer-group me-2"></i>Equipos y Categorías</h6>
             </div>
-            <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Administradores</p>
-                <p class="text-2xl font-semibold text-gray-900">{{ $adminCount }}</p>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-info">{{ $teamsCount }}</h4>
+                        <small>Equipos</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-secondary">{{ $categoriesCount }}</h4>
+                        <small>Categorías</small>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ route('admin.category-teams.index') }}" class="btn btn-outline-info btn-sm me-2">Ver Todos</a>
+                    <a href="{{ route('admin.category-teams.create-team') }}" class="btn btn-info btn-sm">Crear</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entrenamientos -->
+    <div class="col-md-3">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0"><i class="fas fa-dumbbell me-2"></i>Entrenamientos</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-success">{{ $trainingsCount }}</h4>
+                        <small>Total</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-warning">{{ $upcomingTrainings }}</h4>
+                        <small>Próximos</small>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ route('admin.trainings.index') }}" class="btn btn-outline-success btn-sm me-2">Ver Todos</a>
+                    <a href="{{ route('admin.trainings.create') }}" class="btn btn-success btn-sm">Crear</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Torneos -->
+    <div class="col-md-3">
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h6 class="mb-0"><i class="fas fa-trophy me-2"></i>Torneos</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-warning">{{ $tournamentsCount }}</h4>
+                        <small>Total</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success">{{ $activeTournaments }}</h4>
+                        <small>Activos</small>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ route('admin.tournaments.index') }}" class="btn btn-outline-warning btn-sm me-2">Ver Todos</a>
+                    <a href="{{ route('admin.tournaments.create') }}" class="btn btn-warning btn-sm">Crear</a>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Acciones Rápidas -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-    <div class="bg-white rounded-lg shadow">
-        <div class="px-6 py-4 border-b border-gray-200">
-            <h3 class="text-lg font-medium text-gray-900">Acciones Rápidas</h3>
-        </div>
-        <div class="p-6">
-            <div class="grid grid-cols-1 gap-4">
-                <a href="{{ route('admin.users.create') }}" 
-                   class="flex items-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
-                    <i class="fas fa-user-plus text-blue-500 text-xl mr-4"></i>
-                    <div>
-                        <p class="font-medium text-gray-900">Crear Usuario</p>
-                        <p class="text-sm text-gray-600">Agregar un nuevo usuario al sistema</p>
+<!-- Módulos Administrativo y Financiero -->
+<div class="row mb-4">
+    <!-- Gestión Administrativa -->
+    <div class="col-md-4">
+        <div class="card border-secondary">
+            <div class="card-header bg-secondary text-white">
+                <h6 class="mb-0"><i class="fas fa-briefcase me-2"></i>Gestión Administrativa</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h4 class="text-secondary">{{ $administrativeCount }}</h4>
+                        <small>Registros</small>
                     </div>
-                </a>
-                <a href="{{ route('admin.users.index') }}" 
-                   class="flex items-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors">
-                    <i class="fas fa-list text-green-500 text-xl mr-4"></i>
-                    <div>
-                        <p class="font-medium text-gray-900">Ver Usuarios</p>
-                        <p class="text-sm text-gray-600">Gestionar usuarios existentes</p>
+                    <div class="col-4">
+                        <h4 class="text-success">{{ $activeAdministrative }}</h4>
+                        <small>Activos</small>
                     </div>
-                </a>
+                    <div class="col-4">
+                        <h4 class="text-info">{{ $usersWithAdministrative }}</h4>
+                        <small>Usuarios</small>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ route('admin.administrative.index') }}" class="btn btn-outline-secondary btn-sm me-2">Ver Todos</a>
+                    <a href="{{ route('admin.administrative.create') }}" class="btn btn-secondary btn-sm">Crear</a>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Usuarios Recientes -->
-    <div class="bg-white rounded-lg shadow">
-        <div class="px-6 py-4 border-b border-gray-200">
-            <h3 class="text-lg font-medium text-gray-900">Usuarios Recientes</h3>
+    <!-- Gestión Financiera -->
+    <div class="col-md-4">
+        <div class="card border-dark">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0"><i class="fas fa-dollar-sign me-2"></i>Gestión Financiera</h6>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-2">
+                    <h5 class="{{ $financialStats['balance'] >= 0 ? 'text-success' : 'text-danger' }}">
+                        ${{ number_format($financialStats['balance'], 2) }}
+                    </h5>
+                    <small>Balance Total</small>
+                </div>
+                <div class="row text-center mb-2">
+                    <div class="col-6">
+                        <small class="text-success">+${{ number_format($financialStats['total_ingresos'], 0) }}</small>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-danger">-${{ number_format($financialStats['total_egresos'], 0) }}</small>
+                    </div>
+                </div>
+                <div class="text-center mb-3">
+                    <small class="text-muted">{{ $usersWithFinancial }} usuarios con movimientos</small>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ route('admin.financial.index') }}" class="btn btn-outline-dark btn-sm me-2">Ver Todos</a>
+                    <a href="{{ route('admin.financial.create') }}" class="btn btn-dark btn-sm">Crear</a>
+                </div>
+            </div>
         </div>
-        <div class="p-6">
-            @if($recentUsers->count() > 0)
-                <div class="space-y-4">
-                    @foreach($recentUsers as $user)
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                                <span class="text-sm font-medium text-gray-700">
-                                    {{ strtoupper(substr($user->name, 0, 1)) }}
-                                </span>
-                            </div>
-                            <div class="ml-3">
-                                <p class="text-sm font-medium text-gray-900">{{ $user->name }}</p>
-                                <p class="text-sm text-gray-500">{{ $user->email }}</p>
-                            </div>
-                        </div>
-                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
-                            {{ $user->role->name ?? 'Sin rol' }}
-                        </span>
+    </div>
+
+    <!-- Resumen de Pagos y Deportistas -->
+    <div class="col-md-4">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h6 class="mb-0"><i class="fas fa-chart-line me-2"></i>Estado de Pagos</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <span>Al día:</span>
+                        <strong class="text-success">{{ $paymentStats['users_with_payments'] }}</strong>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <span>Pendientes:</span>
+                        <strong class="text-warning">{{ $paymentStats['users_pending_payments'] }}</strong>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <span>Atrasados:</span>
+                        <strong class="text-danger">{{ $paymentStats['users_overdue_payments'] }}</strong>
+                    </div>
+                </div>
+                <hr>
+                <div class="text-center">
+                    <h6 class="text-primary">${{ number_format($paymentStats['monthly_income'], 0) }}</h6>
+                    <small class="text-muted">Ingresos del mes</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Distribuciones -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Distribución por Roles</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @foreach($usersByRole as $roleData)
+                    <div class="col-6 text-center mb-3">
+                        <h4 class="text-primary">{{ $roleData->count }}</h4>
+                        <p class="text-muted mb-0">{{ ucfirst($roleData->role_name) }}</p>
                     </div>
                     @endforeach
                 </div>
-            @else
-                <p class="text-gray-500 text-center">No hay usuarios recientes</p>
-            @endif
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Equipos por Categoría</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @forelse($teamsByCategory as $categoryData)
+                    <div class="col-6 text-center mb-3">
+                        <h4 class="text-info">{{ $categoryData->count }}</h4>
+                        <p class="text-muted mb-0">{{ $categoryData->category_name }}</p>
+                    </div>
+                    @empty
+                    <div class="col-12 text-center">
+                        <p class="text-muted">No hay equipos registrados</p>
+                    </div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Actividad Reciente -->
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Usuarios Recientes</h5>
+            </div>
+            <div class="card-body">
+                @forelse($recentUsers as $user)
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ $user->name }}</strong>
+                        <br><small class="text-muted">{{ $user->role->name ?? 'Sin rol' }}</small>
+                    </div>
+                    <span class="badge {{ $user->status ? 'bg-success' : 'bg-danger' }}">
+                        {{ $user->status ? 'Activo' : 'Inactivo' }}
+                    </span>
+                </div>
+                @empty
+                <p class="text-muted text-center">No hay usuarios recientes</p>
+                @endforelse
+                <div class="mt-3">
+                    <a href="{{ route('admin.users.index') }}" class="btn btn-outline-primary btn-sm">Ver Todos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Entrenamientos Recientes</h5>
+            </div>
+            <div class="card-body">
+                @forelse($recentTrainings as $training)
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ $training->title }}</strong>
+                        <br><small class="text-muted">{{ $training->date->format('d/m/Y') }} - {{ $training->team->name ?? 'Sin equipo' }}</small>
+                    </div>
+                    <span class="badge {{ $training->status ? 'bg-success' : 'bg-danger' }}">
+                        {{ $training->status ? 'Activo' : 'Inactivo' }}
+                    </span>
+                </div>
+                @empty
+                <p class="text-muted text-center">No hay entrenamientos recientes</p>
+                @endforelse
+                <div class="mt-3">
+                    <a href="{{ route('admin.trainings.index') }}" class="btn btn-outline-success btn-sm">Ver Todos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Movimientos Financieros</h5>
+            </div>
+            <div class="card-body">
+                @forelse($recentFinancial as $movement)
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ $movement->concept }}</strong>
+                        <br><small class="text-muted">{{ $movement->category }} - {{ $movement->movement_date->format('d/m/Y') }}</small>
+                    </div>
+                    <span class="badge {{ $movement->type == 'ingreso' ? 'bg-success' : 'bg-danger' }}">
+                        {{ $movement->type == 'ingreso' ? '+' : '-' }}${{ number_format($movement->amount, 0) }}
+                    </span>
+                </div>
+                @empty
+                <p class="text-muted text-center">No hay movimientos recientes</p>
+                @endforelse
+                <div class="mt-3">
+                    <a href="{{ route('admin.financial.index') }}" class="btn btn-outline-dark btn-sm me-2">Ver Todos</a>
+                    <a href="{{ route('admin.financial.reports') }}" class="btn btn-outline-info btn-sm">Reportes</a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
